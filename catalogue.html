@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalogue centrale agricole - France Simulation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>Catalogue de la centrale agricole</h1>
+      <p>Boutique concessionnaire agricole ouverte à tout le monde, sans connexion.</p>
+    </div>
+    <div>
+      <a class="action-link" href="index.html">Accueil</a>
+      <a class="action-link" href="demandes.html">Demandes d'aide</a>
+      <a class="action-link" href="admin.html">Panel Admin</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>Navigation</h2>
+    <div class="nav-title">Menu public</div>
+    <a class="nav-link" href="index.html">Accueil</a>
+    <a class="nav-link" href="demandes.html">Demandes d'aide</a>
+    <a class="nav-link active" href="catalogue.html">Catalogue centrale agricole</a>
+    <a class="nav-link" href="admin.html">Panel Admin</a>
+    <div class="nav-title">Catégories disponibles</div>
+    <div id="catalogCategoriesOverview"></div>
+  </aside>
+  <main>
+    <section class="hero">
+      <h2>Concessionnaire agricole</h2>
+      <p>Catalogue public dans un style boutique concessionnaire agricole. Tu peux voir les ventes avec image, prix, heures et détail de l’outil pour chaque matériel.</p>
+      <div class="kpi-line">
+        <span class="badge">Tracteurs</span>
+        <span class="badge">Remorques</span>
+        <span class="badge">Charrues</span>
+        <span class="badge">Cultivateurs</span>
+        <span class="badge">Planteuses</span>
+        <span class="badge">Semoirs</span>
+        <span class="badge">Autres catégories FS25</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Catalogue des ventes</h3>
+        <p class="lead">Filtre les matériels par nom, catégorie ou état. La partie location affiche plus bas tous les véhicules ayant déjà des heures.</p>
+        <div class="filter-bar">
+          <input id="catalogSearch" type="text" placeholder="Rechercher un matériel ou un outil">
+          <select id="catalogCategory"></select>
+          <select id="catalogState">
+            <option value="Tous">Tous</option>
+            <option value="Neuf">Neuf</option>
+            <option value="Location">Avec heures / location</option>
+          </select>
+        </div>
+        <div id="catalogList" class="catalog-grid"></div>
+      </div>
+
+      <div class="card">
+        <h3>Location</h3>
+        <p class="lead">Tous les véhicules ou matériels qui ont déjà des heures apparaissent ici automatiquement.</p>
+        <div id="rentalList" class="catalog-grid"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="footer">France Simulation • catalogue public sans connexion</div>
+<script src="app.js"></script>
+</body>
+</html>

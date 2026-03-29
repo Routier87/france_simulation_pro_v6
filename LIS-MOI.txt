@@ -1,0 +1,12 @@
+Ouvre index.html.
+
+V5 ajoutée :
+- catalogue.html : boutique centrale agricole publique sans connexion
+- admin.html : panel admin avec connexion obligatoire
+- compte admin : admin / FranceSimulation25
+- compte utilisateur : routier87 / 878787
+- quand routier87 se connecte, il est indiqué comme développeur du site
+- ajout d'image, prix, heures, outil et catégorie dans le catalogue
+- la section Location affiche automatiquement les matériels ayant déjà des heures
+
+V6 : les images du catalogue s'adaptent automatiquement au cadre sans être coupées.

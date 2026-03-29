@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Admin - France Simulation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>Panel Admin</h1>
+      <p>Connexion obligatoire pour ajouter du matériel au catalogue de la centrale agricole.</p>
+    </div>
+    <div>
+      <a class="action-link" href="index.html">Accueil</a>
+      <a class="action-link" href="catalogue.html">Catalogue</a>
+      <a class="action-link" href="demandes.html">Demandes d'aide</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>Navigation</h2>
+    <div class="nav-title">Menu</div>
+    <a class="nav-link" href="index.html">Accueil</a>
+    <a class="nav-link" href="demandes.html">Demandes d'aide</a>
+    <a class="nav-link" href="catalogue.html">Catalogue centrale agricole</a>
+    <a class="nav-link active" href="admin.html">Panel Admin</a>
+
+    <div class="nav-title">Accès fournis</div>
+    <div class="item" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);color:#fff">
+      <div><strong>Administrateur</strong></div>
+      <div class="muted" style="color:#b8c7de;margin-top:8px">Utilisateur : admin</div>
+      <div class="muted" style="color:#b8c7de">Mot de passe : FranceSimulation25</div>
+      <hr class="sep" style="border-top-color:rgba(255,255,255,.1)">
+      <div><strong>Utilisateur</strong></div>
+      <div class="muted" style="color:#b8c7de;margin-top:8px">Utilisateur : routier87</div>
+      <div class="muted" style="color:#b8c7de">Mot de passe : 878787</div>
+    </div>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <h2>Gestion du catalogue</h2>
+      <p>Ajoute une image, un prix, les heures, le nom du matériel, puis choisis la catégorie où il doit apparaître. Le compte <strong>routier87</strong> est indiqué comme développeur du site.</p>
+    </section>
+
+    <section id="adminGuest" class="grid">
+      <div class="card auth-box">
+        <h3>Connexion au panel admin</h3>
+        <p class="lead">Tu dois te connecter pour ajouter du matériel.</p>
+        <form id="loginForm">
+          <div class="form-grid">
+            <div class="col-12"><label>Nom d'utilisateur</label><input id="loginUsername" type="text" placeholder="admin ou routier87"></div>
+            <div class="col-12"><label>Mot de passe</label><input id="loginPassword" type="password" placeholder="Mot de passe"></div>
+            <div class="col-12"><button class="btn" type="submit">Se connecter</button></div>
+          </div>
+        </form>
+        <div id="loginMessage"></div>
+      </div>
+    </section>
+
+    <section id="adminAuth" class="grid hidden">
+      <div class="card">
+        <h3>Session connectée</h3>
+        <div id="sessionInfo"></div>
+        <div class="small-actions" style="margin-top:16px">
+          <button class="btn danger" onclick="logoutAdmin()">Se déconnecter</button>
+        </div>
+      </div>
+
+      <div class="card half">
+        <h3>Ajouter du matériel</h3>
+        <p class="lead">Renseigne le matériel pour l’afficher dans le catalogue public.</p>
+        <form id="adminForm">
+          <div class="form-grid">
+            <div class="col-12"><label>Nom du matériel</label><input id="adminName" type="text" placeholder="Exemple : John Deere 8R 410"></div>
+            <div class="col-6"><label>Catégorie</label><select id="adminCategory"></select></div>
+            <div class="col-3"><label>Prix (€)</label><input id="adminPrice" type="number" placeholder="0"></div>
+            <div class="col-3"><label>Heures</label><input id="adminHours" type="number" placeholder="0"></div>
+            <div class="col-12"><label>Outil / description</label><textarea id="adminToolInfo" placeholder="Exemple : tracteur 410 ch, boîte CVT, prêt pour travaux lourds"></textarea></div>
+            <div class="col-12"><label>Image URL</label><input id="adminImageUrl" type="text" placeholder="Colle une URL d'image ou utilise le champ fichier ci-dessous"></div>
+            <div class="col-12"><label>Ou importer une image</label><input id="adminImageFile" type="file" accept="image/*"></div>
+            <div class="col-12"><div id="imagePreview" class="preview-box">Aperçu de l’image</div></div>
+            <div class="col-12"><button class="btn" type="submit">Ajouter au catalogue</button></div>
+          </div>
+        </form>
+      </div>
+
+      <div class="card half">
+        <h3>Matériels déjà enregistrés</h3>
+        <p class="lead">Tu peux modifier ou supprimer les matériels déjà présents dans le catalogue.</p>
+        <div id="adminCatalogList" class="list"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="footer">France Simulation • panel admin avec connexion locale</div>
+<script src="app.js"></script>
+</body>
+</html>
